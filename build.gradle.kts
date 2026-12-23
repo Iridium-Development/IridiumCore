@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.iridium"
-version = "2.0.17"
+version = "2.0.18"
 description = "IridiumCore"
 
 allprojects {
@@ -25,7 +25,7 @@ allprojects {
 
     dependencies {
         // Dependencies that we want to shade in
-        implementation("com.github.cryptomorin:XSeries:13.7.1")
+        implementation("com.github.cryptomorin:XSeries:14.1.0")
 
         // Other dependencies that are not required or already available at runtime
         compileOnly("org.jetbrains:annotations:26.1.0")
