@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.iridium"
-version = "2.0.18"
+version = "2.0.19"
 description = "IridiumCore"
 
 allprojects {

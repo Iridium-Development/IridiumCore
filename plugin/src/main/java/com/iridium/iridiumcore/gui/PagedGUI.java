@@ -58,7 +58,8 @@ public abstract class PagedGUI<T> implements GUI {
     }
 
     @Override
-    public void addContent(Inventory inventory) {
+    // Final because overriding this causes weird issues, use addExtraContent Method instead
+    public final void addContent(Inventory inventory) {
         getAsyncPageObjects().thenAccept(pageObjects -> Bukkit.getScheduler().runTask(IridiumCore.getInstance(), () -> {
             items.clear();
             InventoryUtils.fillInventory(inventory, background);
@@ -82,7 +83,11 @@ public abstract class PagedGUI<T> implements GUI {
             if (previousInventory != null && backButton != null) {
                 inventory.setItem(inventory.getSize() + backButton.slot, ItemStackUtils.makeItem(backButton));
             }
+            addExtraContent(inventory);
         }));
+    }
+
+    public void addExtraContent(Inventory inventory) {
     }
 
     public Collection<T> getPageObjects() {
