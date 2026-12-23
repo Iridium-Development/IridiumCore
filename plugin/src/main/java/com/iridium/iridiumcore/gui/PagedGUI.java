@@ -9,7 +9,6 @@ import lombok.Getter;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
@@ -47,12 +46,7 @@ public abstract class PagedGUI<T> implements GUI {
         this.previousPage = previousPage;
         this.nextPage = nextPage;
 
-        if (player == null) {
-            this.previousInventory = null;
-        } else {
-            Inventory previousInventory = IridiumCore.getInstance().getIridiumInventory().getTopInventory(player);
-            this.previousInventory = previousInventory.getType() == InventoryType.CHEST ? previousInventory : null;
-        }
+        this.previousInventory = PreviousInventory.of(player);
 
         this.backButton = backButton;
     }
