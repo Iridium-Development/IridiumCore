@@ -13,6 +13,7 @@ import de.tr7zw.changeme.nbtapi.NBTItem;
 import de.tr7zw.changeme.nbtapi.iface.ReadWriteNBT;
 import de.tr7zw.changeme.nbtapi.utils.DataFixerUtil;
 import org.bukkit.Material;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -29,6 +30,7 @@ import java.util.regex.Pattern;
  */
 public class ItemStackUtils {
     private static final boolean supports = XReflection.supports(1, 16);
+    private static final boolean supportsGlintOverride = XReflection.supports(1, 20, 5);
 
     private static final HashMap<String, UUID> uuidMap = new HashMap<>();
 
@@ -83,6 +85,10 @@ public class ItemStackUtils {
 
         if (item.model != null) {
             itemStack = setModel(item.model, itemStack);
+        }
+
+        if (item.glow) {
+            addGlow(itemStack);
         }
 
         return itemStack;
@@ -184,6 +190,18 @@ public class ItemStackUtils {
         itemMeta.setCustomModelData(model);
         itemStack.setItemMeta(itemMeta);
         return itemStack;
+    }
+
+    private static void addGlow(ItemStack itemStack) {
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null) return;
+        if (supportsGlintOverride) {
+            itemMeta.setEnchantmentGlintOverride(true);
+        } else {
+            itemMeta.addEnchant(Enchantment.getByName("DURABILITY"), 1, true);
+            itemMeta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        }
+        itemStack.setItemMeta(itemMeta);
     }
 
     private static UUID getHeadDataUUID(String headData) {

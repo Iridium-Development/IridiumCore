@@ -27,6 +27,7 @@ public class Item {
     public Integer model;
     public List<String> lore;
     public Integer slot;
+    public boolean glow;
 
     /**
      * Creates a new item with the provided data.
