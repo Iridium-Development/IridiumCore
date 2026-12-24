@@ -1,4 +1,4 @@
 dependencies {
-    compileOnly("org.spigotmc:spigot:1.16.5")
+    compileOnly("org.spigotmc:spigot:1.21.11")
     compileOnly(project(":multiversion:common"))
 }
