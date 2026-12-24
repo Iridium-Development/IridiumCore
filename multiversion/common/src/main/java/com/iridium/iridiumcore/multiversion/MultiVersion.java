@@ -1,6 +1,7 @@
 package com.iridium.iridiumcore.multiversion;
 
 import com.cryptomorin.xseries.XMaterial;
+import com.iridium.iridiumcore.utils.ChunkUtils;
 import org.bukkit.Chunk;
 import org.bukkit.ChunkSnapshot;
 import org.bukkit.Location;
@@ -48,7 +49,9 @@ public abstract class MultiVersion {
      * @param z     The chunk's z coord
      * @return The chunk
      */
-    public abstract CompletableFuture<Chunk> getChunkAt(World world, int x, int z);
+    public CompletableFuture<Chunk> getChunkAt(World world, int x, int z) {
+        return ChunkUtils.getChunkAtAsync(world, x, z, true);
+    }
 
     /**
      * Gets the chunk at this location

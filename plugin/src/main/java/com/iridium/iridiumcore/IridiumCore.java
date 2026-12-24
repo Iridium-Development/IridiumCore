@@ -4,7 +4,6 @@ import com.iridium.iridiumcore.gui.GUI;
 import com.iridium.iridiumcore.multiversion.IridiumInventory;
 import com.iridium.iridiumcore.multiversion.MultiVersion;
 import com.iridium.iridiumcore.nms.NMS;
-import io.papermc.lib.PaperLib;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -63,6 +62,15 @@ public class IridiumCore extends JavaPlugin {
         saveConfigs();
     }
 
+    private boolean isSpigot() {
+        try {
+            Class.forName("org.spigotmc.SpigotConfig");
+            return true;
+        } catch (ClassNotFoundException exception) {
+            return false;
+        }
+    }
+
     /**
      * Plugin startup logic.
      */
@@ -70,8 +78,7 @@ public class IridiumCore extends JavaPlugin {
     public void onEnable() {
         setupMultiVersion();
 
-        if (!PaperLib.isSpigot() && !isTesting()) {
-            // isSpigot returns true if the server is using spigot or a fork
+        if (!isSpigot() && !isTesting()) {
             getLogger().warning("CraftBukkit isn't supported, please use spigot or one of its forks");
             Bukkit.getPluginManager().disablePlugin(this);
             return;

@@ -4,9 +4,6 @@ import com.cryptomorin.xseries.XMaterial;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.plugin.java.JavaPlugin;
-import io.papermc.lib.PaperLib;
-
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Interface for working with methods that were changed during an update by Spigot.
@@ -34,10 +31,5 @@ public class MultiversionDefault extends MultiVersion {
     @Override
     public boolean isPassable(Block block) {
         return block.isPassable();
-    }
-
-    @Override
-    public CompletableFuture<Chunk> getChunkAt(World world, int x, int z) {
-        return PaperLib.getChunkAtAsync(world, x, z, true);
     }
 }

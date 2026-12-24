@@ -1,15 +1,12 @@
 package com.iridium.iridiumcore.multiversion;
 
 import com.cryptomorin.xseries.XMaterial;
-import io.papermc.lib.PaperLib;
 import org.bukkit.Chunk;
 import org.bukkit.ChunkSnapshot;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_16_R3.legacy.CraftLegacy;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.concurrent.CompletableFuture;
 
 public class MultiVersion_V1_16_R3 extends MultiVersion {
 
@@ -34,11 +31,6 @@ public class MultiVersion_V1_16_R3 extends MultiVersion {
     @Override
     public boolean isPassable(Block block) {
         return block.isPassable();
-    }
-
-    @Override
-    public CompletableFuture<Chunk> getChunkAt(World world, int x, int z) {
-        return PaperLib.getChunkAtAsync(world, x, z, true);
     }
 
     @Override

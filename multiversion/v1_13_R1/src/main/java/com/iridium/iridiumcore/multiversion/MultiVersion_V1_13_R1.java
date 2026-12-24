@@ -1,13 +1,10 @@
 package com.iridium.iridiumcore.multiversion;
 
 import com.cryptomorin.xseries.XMaterial;
-import io.papermc.lib.PaperLib;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.craftbukkit.v1_13_R1.util.CraftLegacy;
 import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Interface for working with methods that were changed during an update by Spigot.
@@ -35,11 +32,6 @@ public class MultiVersion_V1_13_R1 extends MultiVersion {
     @Override
     public boolean isPassable(Block block) {
         return block.getType().equals(Material.AIR);
-    }
-
-    @Override
-    public CompletableFuture<Chunk> getChunkAt(World world, int x, int z) {
-        return PaperLib.getChunkAtAsync(world, x, z, true);
     }
 
     @Override

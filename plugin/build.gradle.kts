@@ -12,7 +12,6 @@ dependencies {
     implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.22.1")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.1")
     implementation("org.yaml:snakeyaml:2.6")
-    implementation("io.papermc:paperlib:1.0.8")
     implementation("org.apache.commons:commons-lang3:3.20.0")
 
     // Other dependencies that are not required or already available at runtime
